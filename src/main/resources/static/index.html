@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система авторизации</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="container">
+    <header class="nav-bar">
+        <h1 class="title">Система авторизации</h1>
+
+        <nav class="nav" aria-label="Основная навигация">
+            <button id="navLogin" class="nav-btn active" type="button">Вход</button>
+            <button id="navRegister" class="nav-btn" type="button">Регистрация</button>
+            <button id="navProfile" class="nav-btn hidden" type="button">Профиль</button>
+            <button id="navAdmin" class="nav-btn hidden" type="button">Панель администратора</button>
+            <button id="navLogout" class="nav-btn hidden" type="button">Выйти</button>
+        </nav>
+    </header>
+
+    <main class="content">
+
+        <section id="loginView" class="view active">
+            <h2>Вход</h2>
+
+            <form id="loginForm" novalidate>
+                <div class="form-group">
+                    <label for="loginLogin">Логин</label>
+                    <input id="loginLogin" type="text" autocomplete="username"
+                           minlength="3" maxlength="50" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Пароль</label>
+                    <input id="loginPassword" type="password"
+                           autocomplete="current-password" required>
+                </div>
+
+                <button class="btn" type="submit">Войти</button>
+            </form>
+
+            <p class="demo-info">
+                Демонстрационный администратор: <strong>Admin</strong>.
+                Пароль для локальной демонстрации задаётся отдельно и не хранится в интерфейсе.
+            </p>
+
+            <div id="loginMessage" class="message" role="alert"></div>
+        </section>
+
+        <section id="registerView" class="view">
+            <h2>Регистрация</h2>
+
+            <form id="registerForm" novalidate>
+                <div class="form-group">
+                    <label for="registerLogin">Логин</label>
+                    <input id="registerLogin" type="text" autocomplete="username"
+                           minlength="3" maxlength="50" required>
+                    <small>
+                        От 3 до 50 латинских букв; цифры, пробелы и специальные символы не допускаются.
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPassword">Пароль</label>
+                    <input id="registerPassword" type="password"
+                           autocomplete="new-password" minlength="8" maxlength="72" required>
+                    <small>
+                        От 8 до 72 символов, минимум одна заглавная буква и одна цифра, без пробелов.
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerConfirmPassword">Подтверждение пароля</label>
+                    <input id="registerConfirmPassword" type="password"
+                           autocomplete="new-password" minlength="8" maxlength="72" required>
+                </div>
+
+                <button class="btn" type="submit">Зарегистрироваться</button>
+            </form>
+
+            <div id="registerMessage" class="message" role="alert"></div>
+        </section>
+
+        <section id="profileView" class="view">
+            <h2>Личный кабинет</h2>
+
+            <div id="profileInfo" class="profile-info" aria-live="polite"></div>
+
+            <h3>Смена пароля</h3>
+
+            <form id="passwordForm" novalidate>
+                <div class="form-group">
+                    <label for="currentPassword">Текущий пароль</label>
+                    <input id="currentPassword" type="password"
+                           autocomplete="current-password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="newPassword">Новый пароль</label>
+                    <input id="newPassword" type="password"
+                           autocomplete="new-password" minlength="8" maxlength="72" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Подтверждение нового пароля</label>
+                    <input id="confirmPassword" type="password"
+                           autocomplete="new-password" minlength="8" maxlength="72" required>
+                </div>
+
+                <button class="btn" type="submit">Сменить пароль</button>
+            </form>
+
+            <div id="passwordMessage" class="message" role="alert"></div>
+
+            <h3 class="danger-heading">Удаление учётной записи</h3>
+
+            <p class="warning-text">
+                Удаление необратимо. Для подтверждения введите текущий пароль.
+            </p>
+
+            <form id="deleteAccountForm" novalidate>
+                <div class="form-group">
+                    <label for="deleteCurrentPassword">Текущий пароль</label>
+                    <input id="deleteCurrentPassword" type="password"
+                           autocomplete="current-password" required>
+                </div>
+
+                <button class="btn btn-danger" type="submit">
+                    Удалить мою учётную запись
+                </button>
+            </form>
+
+            <div id="deleteMessage" class="message" role="alert"></div>
+        </section>
+
+        <section id="adminView" class="view">
+            <div class="section-title-row">
+                <h2>Панель администратора</h2>
+                <button id="refreshUsersButton"
+                        class="btn btn-secondary btn-inline"
+                        type="button">
+                    Обновить список
+                </button>
+            </div>
+
+            <p class="table-note">
+                Можно повышать и удалять только пользователей с ролью <strong>USER</strong>.
+                Роль другого администратора изменить или удалить его через эту панель нельзя.
+            </p>
+
+            <div id="adminMessage" class="message" role="alert"></div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Логин</th>
+                        <th>Роль</th>
+                        <th>Действия</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="usersTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="/js/main.js"></script>
+</body>
+</html>
